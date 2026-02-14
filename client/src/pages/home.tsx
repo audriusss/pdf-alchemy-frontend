@@ -228,7 +228,7 @@ export default function Home() {
               
               <h3 className="text-2xl font-bold mb-2">Pro Subscription</h3>
               <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-4xl font-bold">9€</span>
+                <span className="text-4xl font-bold">19€</span>
                 <span className="text-muted-foreground">/month</span>
               </div>
               <p className="text-muted-foreground mb-8">For power users who need professional tools daily.</p>
