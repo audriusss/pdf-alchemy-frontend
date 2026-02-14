@@ -22,7 +22,7 @@ export function Sidebar() {
             <div className="size-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
               <FileText className="size-5" />
             </div>
-            <span>PDF AI</span>
+            <span>Fast Online Document Manager</span>
         </Link>
       </div>
 

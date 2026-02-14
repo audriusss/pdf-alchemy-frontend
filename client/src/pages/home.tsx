@@ -232,7 +232,7 @@ export default function Home() {
               <div className="size-6 rounded bg-primary/20 flex items-center justify-center text-primary">
                 <FileText className="size-3" />
               </div>
-              <span>PDF AI</span>
+              <span>Fast Online Document Manager</span>
             </div>
             
             <div className="flex gap-8 text-sm text-muted-foreground">
@@ -242,7 +242,7 @@ export default function Home() {
             </div>
             
             <p className="text-sm text-muted-foreground">
-              © 2026 PDF AI Inc.
+              © 2026 Fast Online Document Manager Inc.
             </p>
           </div>
         </div>
