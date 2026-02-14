@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { FileText, Layout, Scissors, PenTool, History, Upload, Settings, LogOut, Sparkles } from "lucide-react";
+import { FileText, Layout, Scissors, PenTool, History, Settings, LogOut, Sparkles } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Sidebar() {
   const [location] = useLocation();
@@ -16,13 +16,13 @@ export function Sidebar() {
   ];
 
   return (
-    <div className="h-screen w-64 bg-sidebar border-r border-sidebar-border flex flex-col fixed left-0 top-0">
+    <div className="h-screen w-64 bg-sidebar border-r border-sidebar-border flex flex-col fixed left-0 top-0 z-30">
       <div className="p-6">
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-            <div className="size-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
-              <FileText className="size-5" />
-            </div>
-            <span>Fast Online Document Manager</span>
+        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
+          <div className="size-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+            <FileText className="size-5" />
+          </div>
+          <span>FODM</span>
         </Link>
       </div>
 
@@ -41,18 +41,23 @@ export function Sidebar() {
                   ? "bg-primary/10 text-primary" 
                   : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
               )}
+              data-testid={`link-sidebar-${link.label.toLowerCase().replace(/\s/g, "-")}`}
             >
-                <Icon className="size-4" />
-                {link.label}
+              <Icon className="size-4" />
+              {link.label}
             </Link>
           );
         })}
       </div>
 
       <div className="p-4 border-t border-sidebar-border space-y-1">
+        <div className="flex items-center justify-between px-3 py-2">
+          <span className="text-sm text-muted-foreground">Theme</span>
+          <ThemeToggle />
+        </div>
         <Link href="/settings" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-foreground transition-all">
-            <Settings className="size-4" />
-            Settings
+          <Settings className="size-4" />
+          Settings
         </Link>
         <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all cursor-pointer">
           <LogOut className="size-4" />

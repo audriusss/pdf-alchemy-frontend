@@ -51,9 +51,11 @@
   --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
   --color-sidebar-border: hsl(var(--sidebar-border));
   --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
-/* Light Mode - Although we default to dark, we provide light mode values */
+/* Light Mode */
 :root {
   --background: 0 0% 100%;
   --foreground: 224 71% 4%;
@@ -64,7 +66,7 @@
   --popover: 0 0% 100%;
   --popover-foreground: 224 71% 4%;
   
-  --primary: 230 75% 55%; /* Bright Blue/Indigo */
+  --primary: 230 75% 55%;
   --primary-foreground: 210 40% 98%;
   
   --secondary: 220 14% 96%;
@@ -101,18 +103,18 @@
   --sidebar-ring: 217.2 91.2% 59.8%;
 }
 
-/* Dark Mode - Default for this design */
-.dark, :root { 
-  --background: 224 71% 4%; /* Dark Navy/Black */
+/* Dark Mode */
+.dark { 
+  --background: 224 71% 4%;
   --foreground: 210 40% 98%;
   
-  --card: 222 47% 7%; /* Slightly lighter than bg */
+  --card: 222 47% 7%;
   --card-foreground: 210 40% 98%;
   
   --popover: 222 47% 7%;
   --popover-foreground: 210 40% 98%;
   
-  --primary: 230 85% 65%; /* Vibrant Indigo/Blue */
+  --primary: 230 85% 65%;
   --primary-foreground: 222 47.4% 11.2%;
   
   --secondary: 217.2 32.6% 12%;
@@ -158,15 +160,20 @@
 
 @layer utilities {
   .glass {
-    @apply bg-background/60 backdrop-blur-lg border border-white/10;
+    backdrop-filter: blur(16px);
+    background: hsl(var(--background) / 0.6);
+    border: 1px solid hsl(var(--border) / 0.3);
   }
   
   .glass-card {
-    @apply bg-card/50 backdrop-blur-md border border-white/5 shadow-xl;
+    backdrop-filter: blur(12px);
+    background: hsl(var(--card) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-foreground/60;
   }
 
   .text-gradient-primary {
@@ -175,5 +182,14 @@
   
   .glow {
     box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.5);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(var(--tw-rotate, 0)); }
+    50% { transform: translateY(-10px) rotate(var(--tw-rotate, 0)); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
   }
 }
