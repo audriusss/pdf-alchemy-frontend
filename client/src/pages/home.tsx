@@ -170,7 +170,7 @@ export default function Home() {
             <p className="text-muted-foreground text-lg">Start for free, upgrade when you need more power.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Free Plan */}
             <div className="bg-card/50 border border-border rounded-2xl p-8 hover:border-primary/30 transition-all">
               <h3 className="text-2xl font-bold mb-2">Free</h3>
@@ -194,21 +194,47 @@ export default function Home() {
               </Button>
             </div>
 
+            {/* One-Time Plan */}
+            <div className="bg-card/50 border border-border rounded-2xl p-8 hover:border-primary/30 transition-all relative overflow-hidden group">
+              <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                <Zap className="size-12" />
+              </div>
+              <h3 className="text-2xl font-bold mb-2">One-Time 12 Hour Access</h3>
+              <div className="flex items-baseline gap-1 mb-6">
+                <span className="text-4xl font-bold">9€</span>
+                <span className="text-muted-foreground">/one-time payment</span>
+              </div>
+              <p className="text-muted-foreground mb-8">Full Pro access for 12 hours. No subscription required.</p>
+              
+              <ul className="space-y-4 mb-8">
+                {["Unlimited documents", "AI Text Editing", "eSignatures", "No file size limits", "Instant activation"].map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <Check className="size-5 text-muted-foreground" />
+                    <span className="text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <Button variant="outline" className="w-full rounded-full h-12" asChild>
+                <Link href="/dashboard">Buy 12-Hour Access</Link>
+              </Button>
+            </div>
+
             {/* Pro Plan */}
             <div className="bg-card border border-primary/50 rounded-2xl p-8 relative shadow-2xl shadow-primary/10">
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium">
-                Most Popular
+                Best Value
               </div>
               
-              <h3 className="text-2xl font-bold mb-2">Pro</h3>
+              <h3 className="text-2xl font-bold mb-2">Pro Subscription</h3>
               <div className="flex items-baseline gap-1 mb-6">
                 <span className="text-4xl font-bold">9€</span>
                 <span className="text-muted-foreground">/month</span>
               </div>
-              <p className="text-muted-foreground mb-8">For power users who need professional tools.</p>
+              <p className="text-muted-foreground mb-8">For power users who need professional tools daily.</p>
               
               <ul className="space-y-4 mb-8">
-                {["Unlimited documents", "AI Text Editing (Beta)", "eSignatures & Security", "Priority Support", "No file size limits"].map((feature) => (
+                {["Everything in One-Time", "Unlimited documents", "AI Text Editing (Beta)", "eSignatures & Security", "Priority Support"].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <Check className="size-5 text-primary" />
                     <span className="text-sm font-medium">{feature}</span>
